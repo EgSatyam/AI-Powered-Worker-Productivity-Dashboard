@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - DB_PATH=/app/data/productivity.db
+    volumes:
+      # Persist SQLite DB only; schema stays in image at /app/db/
+      - productivity-data:/app/data
+volumes:
+  productivity-data:
